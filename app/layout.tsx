@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from 'next/font/google'
 import { Suspense } from 'react'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
+import { Link2 } from 'lucide-react'
 import './globals.css'
 
 const geistSans = Geist({
@@ -17,8 +18,8 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Shortly — Short links. Clear results.',
-  description: 'Create short, branded links and understand every click.',
+  title: 'Shortly | Short links. More possibilities.',
+  description: 'A little link. A world of possibility. Make your links shorter, cleaner, and ready to share with Shortly.',
 }
 
 export default function RootLayout({
@@ -30,26 +31,25 @@ export default function RootLayout({
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <ClerkProvider>
-          <header className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-6">
-            <Link href="/" className="flex items-center gap-2 text-lg font-semibold tracking-tight">
-              <span className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                ↗
-              </span>
-              Shortly
+          <a href="#main-content" className="skip-link">Skip to content</a>
+          <header className="landing-container landing-header">
+            <Link href="/" className="brand-link">
+              <Link2 className="size-6 text-brand" aria-hidden="true" />
+              Shortly<span className="text-brand">.</span>
             </Link>
-            <nav className="hidden items-center gap-7 text-sm text-muted-foreground md:flex" aria-label="Main navigation">
-              <Link href="#features" className="transition-colors hover:text-foreground">Features</Link>
-              <Link href="#how-it-works" className="transition-colors hover:text-foreground">How it works</Link>
-              <Link href="#pricing" className="transition-colors hover:text-foreground">Pricing</Link>
+            <nav className="header-navigation" aria-label="Main navigation">
+              <Link href="/#features">Features</Link>
+              <Link href="/#how-it-works">How it works</Link>
+              <Link href="/#faq">FAQ</Link>
             </nav>
             <Suspense>
               <div className="flex items-center gap-2">
                 <Show when="signed-out">
                   <SignInButton mode="modal">
-                    <Button variant="ghost" size="sm">Log in</Button>
+                    <Button variant="ghost" className="h-10">Log in</Button>
                   </SignInButton>
                   <SignUpButton mode="modal">
-                    <Button size="sm">Start for free</Button>
+                    <Button className="h-10 px-4">Get started</Button>
                   </SignUpButton>
                 </Show>
                 <Show when="signed-in">
